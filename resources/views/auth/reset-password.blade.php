@@ -1,39 +1,73 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+  <div class="auth-card">
+    <h2 style="font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+      <i class="fas fa-lock" style="color: var(--primary-deep);"></i> New Password
+    </h2>
+    <p style="color: #4f5f65; font-size: 0.95rem; margin-top: 4px;">
+      Choose a strong new password for your account.
+    </p>
 
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+    <form method="POST" action="{{ route('password.store') }}" style="margin-top: 20px;">
+      @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+      <!-- Password Reset Token -->
+      <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="email">Email Address <span style="color:#dc2626;">*</span></label>
+        <input 
+          id="email" 
+          type="email" 
+          name="email" 
+          value="{{ old('email', $request->email) }}" 
+          required 
+          autofocus 
+          autocomplete="username"
+          placeholder="you@example.com"
+        >
+        @error('email')
+          <div class="input-error"><i class="fas fa-exclamation-circle"></i> {{ $message }}</div>
+        @enderror
+      </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">New Password <span style="color:#dc2626;">*</span></label>
+        <input 
+          id="password" 
+          type="password" 
+          name="password" 
+          required 
+          autocomplete="new-password"
+          placeholder="••••••••"
+        >
+        @error('password')
+          <div class="input-error"><i class="fas fa-exclamation-circle"></i> {{ $message }}</div>
+        @enderror
+      </div>
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="password_confirmation">Confirm New Password <span style="color:#dc2626;">*</span></label>
+        <input 
+          id="password_confirmation" 
+          type="password" 
+          name="password_confirmation" 
+          required 
+          autocomplete="new-password"
+          placeholder="••••••••"
+        >
+        @error('password_confirmation')
+          <div class="input-error"><i class="fas fa-exclamation-circle"></i> {{ $message }}</div>
+        @enderror
+      </div>
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
+      <div style="margin-top: 24px;">
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-check-circle"></i> {{ __('Reset Password') }}
+        </button>
+      </div>
     </form>
+  </div>
 </x-guest-layout>
