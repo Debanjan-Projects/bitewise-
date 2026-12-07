@@ -42,6 +42,35 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
+        $user = \App\Models\User::where('email', $this->input('email'))->first();
+
+        if ($user && \Illuminate\Support\Facades\Hash::check($this->input('password'), $user->password)) {
+            // Check status for Contributor or general accounts
+            if ($user->status === 'pending') {
+                RateLimiter::hit($this->throttleKey());
+
+                throw ValidationException::withMessages([
+                    'email' => __('Your Contributor access request is currently pending Administrator review. Once approved, your account will be activated (FR-AUTH-2).'),
+                ]);
+            }
+
+            if ($user->status === 'rejected') {
+                RateLimiter::hit($this->throttleKey());
+
+                throw ValidationException::withMessages([
+                    'email' => __('Your Contributor access request was not approved by an administrator. You may submit a new application (FR-REG-7).'),
+                ]);
+            }
+
+            if ($user->status === 'suspended') {
+                RateLimiter::hit($this->throttleKey());
+
+                throw ValidationException::withMessages([
+                    'email' => __('Your account has been suspended by an administrator. Please contact support.'),
+                ]);
+            }
+        }
+
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
