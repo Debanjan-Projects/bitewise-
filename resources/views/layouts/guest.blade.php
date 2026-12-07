@@ -9,8 +9,8 @@
   <!-- Font & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
     * {
@@ -20,7 +20,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
       background: #fbf9f4;
       color: #1e2a2f;
       line-height: 1.5;
@@ -32,15 +32,23 @@
 
     :root {
       --primary-deep: #1e4a3b;
+      --primary-dark: #143b2e;
       --primary-fresh: #3a7b5c;
       --primary-light: #e6f0ea;
+      --primary-lighter: #f2f7f4;
       --accent-gold: #d9a84b;
+      --accent-gold-light: #fef9ee;
       --cream: #fbf9f4;
+      --cream-dark: #f0ede6;
       --charcoal: #1e2a2f;
+      --charcoal-soft: #38464d;
+      --gray-muted: #5e7178;
       --gray-soft: #f0ede8;
+      --gray-border: #e6e1d8;
       --shadow-card: 0 12px 30px rgba(0,0,0,0.05);
       --radius-card: 28px;
       --radius-btn: 60px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .container {
@@ -100,42 +108,87 @@
 
     /* ----- Navbar ----- */
     .navbar {
-      padding: 20px 0;
-      background: rgba(251, 249, 244, 0.95);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(0,0,0,0.04);
+      padding: 16px 0;
+      background: rgba(251, 249, 244, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(30, 74, 59, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
     .navbar .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .logo {
-      font-size: 1.8rem;
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary-fresh));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(30, 74, 59, 0.22);
+      position: relative;
+    }
+    .logo-badge::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      border: 2px solid var(--cream);
+    }
+    .brand-title {
+      font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--primary-deep);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
+      line-height: 1.1;
     }
-    .logo i {
-      color: var(--accent-gold);
-      font-size: 1.6rem;
+    .brand-title span {
+      color: var(--primary-fresh);
+    }
+    .brand-subtitle {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      display: block;
+      margin-top: 1px;
     }
     .nav-back {
       text-decoration: none;
       color: var(--charcoal);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: 0.15s;
+      gap: 8px;
+      transition: var(--transition);
+      background: white;
+      border: 1px solid var(--gray-border);
+      padding: 10px 22px;
+      border-radius: var(--radius-btn);
     }
     .nav-back:hover {
+      background: var(--gray-soft);
       color: var(--primary-deep);
+      transform: translateY(-2px);
     }
 
     /* ----- Auth Card Section ----- */
@@ -288,8 +341,14 @@
   <!-- Top Bar -->
   <header class="navbar">
     <div class="container">
-      <a href="{{ url('/') }}" class="logo">
-        <i class="fas fa-leaf"></i> BiteWise
+      <a href="{{ url('/') }}" class="brand-wrap">
+        <div class="logo-badge">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div>
+          <div class="brand-title">Bite<span>Wise</span></div>
+          <span class="brand-subtitle">Nutrition & Culinary Hub</span>
+        </div>
       </a>
       <a href="{{ url('/') }}" class="nav-back">
         <i class="fas fa-arrow-left"></i> Back to Home

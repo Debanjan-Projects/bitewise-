@@ -23,5 +23,38 @@ class AdminUserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        User::updateOrCreate(
+            ['email' => 'pp@gmail.com'],
+            [
+                'name' => 'Pritha Samanta',
+                'password' => Hash::make('password123'),
+                'role' => 'contributor',
+                'status' => 'approved',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'sathi@gmail.com'],
+            [
+                'name' => 'Sathi Samanta',
+                'password' => Hash::make('password123'),
+                'role' => 'seeker',
+                'status' => 'approved',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'peter@gmail.com'],
+            [
+                'name' => 'Peter',
+                'password' => Hash::make('password123'),
+                'role' => 'contributor',
+                'status' => 'approved',
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

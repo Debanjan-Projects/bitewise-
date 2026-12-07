@@ -44,7 +44,22 @@ class RegisteredUserController extends Controller
             'role' => ['nullable', 'string', 'in:seeker,contributor'],
             'specialty' => ['nullable', 'string', 'max:255'],
             'bio' => ['nullable', 'string', 'max:1000'],
+            'profile_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,gif', 'max:3072'],
         ]);
+
+        $profileImagePath = null;
+        if ($request->hasFile('profile_image')) {
+            $file = $request->file('profile_image');
+            $extension = $file->getClientOriginalExtension() ?: 'jpg';
+            $filename = time() . '_' . uniqid() . '.' . $extension;
+            $destinationDir = public_path('uploads/avatars');
+            if (!file_exists($destinationDir)) {
+                @mkdir($destinationDir, 0777, true);
+            }
+            $targetPath = $destinationDir . DIRECTORY_SEPARATOR . $filename;
+            file_put_contents($targetPath, file_get_contents($file->getRealPath()));
+            $profileImagePath = 'uploads/avatars/' . $filename;
+        }
 
         if ($role === 'contributor') {
             // Contributor Access Request (SRS Section 3.2 - FR-REG-1, FR-REG-3)
@@ -56,6 +71,7 @@ class RegisteredUserController extends Controller
                 'status' => 'pending',
                 'specialty' => $request->specialty,
                 'bio' => $request->bio,
+                'profile_image' => $profileImagePath,
             ]);
 
             AccessRequest::create([
@@ -81,6 +97,7 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
             'role' => 'seeker',
             'status' => 'approved',
+            'profile_image' => $profileImagePath,
         ]);
 
         event(new Registered($user));

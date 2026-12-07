@@ -1724,6 +1724,11 @@
           <i class="fas fa-calendar-alt"></i>
           <span>Diet Plans</span>
         </a>
+        <a href="#" class="nav-item" onclick="event.preventDefault(); openBiteWiseAi('find');">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <span>Dietora AI Finder</span>
+          <span class="badge">Free</span>
+        </a>
 
         <div class="nav-section-label" style="margin-top:16px;">My Kitchen & Health</div>
         <a href="#" class="nav-item" data-page="my-ratings">
@@ -1750,7 +1755,7 @@
 
       <div class="sidebar-footer">
         <div class="seeker-profile">
-          <img id="sidebarAvatar" src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'Seeker') }}&background=1e4a3b&color=d9a84b&size=80" alt="Seeker" />
+          <img id="sidebarAvatar" src="{{ Auth::user()->avatar_url ?? 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name ?? 'Seeker') . '&background=1e4a3b&color=d9a84b&size=80' }}" alt="Seeker" />
           <div class="seeker-info">
             <span class="seeker-name" id="sidebarSeekerName">{{ Auth::user()->name ?? 'Food Explorer' }}</span>
             <span class="seeker-email" id="sidebarSeekerEmail">{{ Auth::user()->email ?? 'seeker@bitewise.com' }}</span>
@@ -1796,7 +1801,7 @@
             <i class="fas fa-globe"></i> <span>View Site</span>
           </a>
 
-          <img class="seeker-avatar-small" id="topbarAvatar" src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'Seeker') }}&background=1e4a3b&color=d9a84b&size=80" alt="Avatar" onclick="toggleDropdown()" />
+          <img class="seeker-avatar-small" id="topbarAvatar" src="{{ Auth::user()->avatar_url ?? 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name ?? 'Seeker') . '&background=1e4a3b&color=d9a84b&size=80' }}" alt="Avatar" onclick="toggleDropdown()" />
           <span class="seeker-name-small" id="headerSeekerName">{{ Auth::user()->name ?? 'Seeker' }}</span>
 
           <div class="dropdown">
@@ -1930,7 +1935,10 @@
               <h2>Explore Culinary Recipes</h2>
               <p class="header-subtitle">Filter by ingredients, calorie bounds, and dietary requirements</p>
             </div>
-            <div style="display:flex;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-accent btn-sm" onclick="openBiteWiseAi('find')">
+                <i class="fas fa-wand-magic-sparkles"></i> Ask Dietora
+              </button>
               <button class="btn btn-secondary btn-sm" onclick="clearRecipeFilters()">
                 <i class="fas fa-redo"></i> Reset Filters
               </button>
@@ -2122,7 +2130,7 @@
             <!-- User Summary Card -->
             <div>
               <div style="background:#ffffff;padding:32px;border-radius:var(--radius-card);border:1px solid var(--gray-light);box-shadow:var(--shadow-sm);text-align:center;">
-                <img id="profileAvatarBig" src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'Seeker') }}&background=1e4a3b&color=d9a84b&size=140" alt="Avatar" style="width:110px;height:110px;border-radius:50%;border:4px solid var(--accent-gold);margin-bottom:16px;object-fit:cover;" />
+                <img id="profileAvatarBig" src="{{ Auth::user()->avatar_url ?? 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name ?? 'Seeker') . '&background=1e4a3b&color=d9a84b&size=140' }}" alt="Avatar" style="width:110px;height:110px;border-radius:50%;border:4px solid var(--accent-gold);margin-bottom:16px;object-fit:cover;" />
                 <h3 style="font-size:20px;font-weight:800;color:var(--primary-deep);" id="profileDisplayName">{{ Auth::user()->name ?? 'Food Explorer' }}</h3>
                 <p style="font-size:13.5px;color:var(--gray-muted);margin-top:2px;" id="profileDisplayEmail">{{ Auth::user()->email ?? 'seeker@bitewise.com' }}</p>
                 
@@ -3785,6 +3793,50 @@
     document.addEventListener('DOMContentLoaded', () => {
       initData();
     });
+
+    /* ========== AI RECIPE AGENT HOOKS ========== */
+    window.getBiteWiseRecipesContext = function () {
+      return recipesData;
+    };
+    window.onAiSelectRecipe = function (recipe) {
+      if (recipe && recipe.id && recipesData.some(r => r.id === recipe.id)) {
+        openRecipeDetail(recipe.id);
+      }
+    };
+    window.onAiSaveSeekerRecipe = function (recipe) {
+      const newId = Date.now();
+      const normalized = {
+        id: newId,
+        title: recipe.title || 'AI Custom Recipe',
+        category: recipe.category || 'Dinner',
+        servings: recipe.servings || 2,
+        prepTime: recipe.prepTime || 10,
+        cookTime: recipe.cookTime || 15,
+        calories: recipe.calories || 380,
+        protein: recipe.protein || 22,
+        carbs: recipe.carbs || 32,
+        fat: recipe.fat || 14,
+        imageUrl: recipe.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&auto=format&fit=crop&q=80',
+        description: recipe.description || 'Crafted by Dietora AI.',
+        tags: recipe.tags || [],
+        ingredients: recipe.ingredients || [],
+        instructions: recipe.instructions || [],
+        contributor: 'Dietora AI',
+        rating: 5.0,
+        reviewsCount: 1
+      };
+      recipesData.unshift(normalized);
+      saveRecipes();
+      if (!userFavorites.some(f => f.id === newId && f.type === 'recipe')) {
+        userFavorites.push({ id: newId, type: 'recipe' });
+        saveFavorites();
+      }
+      updateAllUI();
+      showToast('AI recipe saved to your catalog & favorites!', 'success');
+      openRecipeDetail(newId);
+    };
   </script>
+
+  <x-ai-recipe-agent roleMode="finder" />
 </body>
 </html>

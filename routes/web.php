@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\AiRecipeAgentController;
 use App\Http\Controllers\Contributor\ContributorDashboardController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DietPlanController;
@@ -17,6 +18,7 @@ Route::get('/', function () {
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes');
 Route::get('/diet-plans', [DietPlanController::class, 'index'])->name('diet-plans');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
+Route::post('/ai-agent/chat', [AiRecipeAgentController::class, 'chat'])->name('ai-agent.chat');
 
 Route::get('/dashboard', [SeekerDashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])

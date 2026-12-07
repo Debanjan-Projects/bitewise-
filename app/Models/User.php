@@ -26,7 +26,19 @@ class User extends Authenticatable
         'status',
         'specialty',
         'bio',
+        'profile_image',
     ];
+
+    /**
+     * Get the user's avatar URL or a fallback.
+     */
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if ($this->profile_image && file_exists(public_path($this->profile_image))) {
+            return asset($this->profile_image);
+        }
+        return null;
+    }
 
     /**
      * The attributes that should be hidden for serialization.

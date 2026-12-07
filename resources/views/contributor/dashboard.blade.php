@@ -1930,6 +1930,11 @@
         </a>
 
         <span class="nav-label" style="margin-top: 14px;">Studio</span>
+        <a class="nav-item" data-page="ai-assistant" onclick="navigateTo('ai-assistant')">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <span>Dietora AI Studio</span>
+          <span class="badge">Free</span>
+        </a>
         <a class="nav-item" data-page="add-recipe" onclick="navigateTo('add-recipe')">
           <i class="fas fa-plus-circle"></i>
           <span>Add Recipe</span>
@@ -2020,6 +2025,9 @@
               </p>
             </div>
             <div class="hero-actions">
+              <button class="btn btn-accent btn-sm" onclick="navigateTo('ai-assistant')">
+                <i class="fas fa-wand-magic-sparkles"></i> Dietora AI Studio
+              </button>
               <button class="btn btn-accent btn-sm" onclick="navigateTo('add-recipe')">
                 <i class="fas fa-plus"></i> New Recipe
               </button>
@@ -2297,6 +2305,22 @@
           </div>
 
           <div class="form-card">
+            <div style="background: linear-gradient(135deg, #eef6f1 0%, #fef9ee 100%); border: 1px solid rgba(46, 105, 78, 0.22); border-radius: 16px; padding: 16px 18px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;">
+              <div style="flex: 1; min-width: 240px;">
+                <div style="font-size: 13.5px; font-weight: 800; color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
+                  <i class="fas fa-wand-magic-sparkles" style="color: var(--accent-gold);"></i>
+                  <span>Dietora · Free AI Recipe Generator</span>
+                </div>
+                <p style="font-size: 12.5px; color: var(--gray-muted); margin-top: 2px;">Describe a dish or ingredients and let Dietora auto-fill this entire recipe form for you.</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex: 1.4; min-width: 260px;">
+                <input type="text" id="inlineAiRecipePrompt" class="form-control" placeholder="e.g. High-protein Mediterranean chicken bowl under 450 kcal" />
+                <button type="button" class="btn btn-accent btn-sm" id="inlineAiFillBtn" onclick="generateInlineAiRecipe()" style="white-space: nowrap;">
+                  <i class="fas fa-magic"></i> Generate with Dietora
+                </button>
+              </div>
+            </div>
+
             <form id="recipeForm" onsubmit="handleSaveRecipe(event)">
               <input type="hidden" id="recipeEditId" value="" />
 
@@ -2796,6 +2820,96 @@
           </div>
         </div>
 
+        <!-- ==================== TAB 8: AI RECIPE STUDIO ==================== -->
+        <div id="page-ai-assistant" class="page">
+          <div class="page-header">
+            <div class="header-left">
+              <h2>Dietora · Free AI Recipe Studio</h2>
+              <p class="header-subtitle">Generate complete recipes with macros, ingredients, and steps—or search existing recipes to inspire new creations</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="navigateTo('add-recipe')">
+              <i class="fas fa-pen-nib"></i> Manual Recipe Form
+            </button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.15fr); gap: 24px; align-items: start;">
+            <!-- Left: AI Prompt & Options -->
+            <div class="form-card">
+              <div class="form-section-title">
+                <i class="fas fa-wand-magic-sparkles" style="color: var(--accent-gold);"></i> Craft Recipe with Dietora (100% Free)
+              </div>
+
+              <div class="form-group">
+                <label for="studioAiPrompt">What recipe would you like to create? <span class="required">*</span></label>
+                <textarea id="studioAiPrompt" class="form-control form-textarea" rows="3" placeholder="e.g. Create a high-protein garlic lemon salmon bowl with quinoa under 460 kcal for 2 servings..."></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="studioAiCategory">Category</label>
+                  <select id="studioAiCategory" class="form-control">
+                    <option value="">Auto-detect</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Dessert">Dessert</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="studioAiServings">Servings</label>
+                  <input type="number" id="studioAiServings" class="form-control" value="2" min="1" max="12" />
+                </div>
+                <div class="form-group">
+                  <label for="studioAiMaxCal">Max Calories</label>
+                  <input type="number" id="studioAiMaxCal" class="form-control" placeholder="e.g. 450" min="100" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Dietary Preferences</label>
+                <div class="tags-picker">
+                  <input type="checkbox" id="aiTagHighProtein" value="High Protein" class="tag-checkbox" />
+                  <label for="aiTagHighProtein" class="tag-label">💪 High Protein</label>
+                  <input type="checkbox" id="aiTagVegan" value="Vegan" class="tag-checkbox" />
+                  <label for="aiTagVegan" class="tag-label">🌱 Vegan</label>
+                  <input type="checkbox" id="aiTagKeto" value="Keto" class="tag-checkbox" />
+                  <label for="aiTagKeto" class="tag-label">🥑 Keto</label>
+                  <input type="checkbox" id="aiTagGlutenFree" value="Gluten-Free" class="tag-checkbox" />
+                  <label for="aiTagGlutenFree" class="tag-label">🌾 Gluten-Free</label>
+                  <input type="checkbox" id="aiTagDairyFree" value="Dairy-Free" class="tag-checkbox" />
+                  <label for="aiTagDairyFree" class="tag-label">🥛 Dairy-Free</label>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setStudioAiExample('High-protein Mediterranean chicken quinoa bowl under 460 kcal')">🍗 Chicken Bowl</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setStudioAiExample('Quick 10-minute vegan berry chia smoothie breakfast')">🫐 Vegan Smoothie</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setStudioAiExample('Keto garlic butter salmon with zucchini noodles')">🐟 Keto Salmon</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setStudioAiExample('No-bake dark cocoa plant protein energy bites')">🍫 Protein Bites</button>
+              </div>
+
+              <button type="button" class="btn btn-primary" id="studioAiGenerateBtn" onclick="generateStudioAiRecipe()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-wand-magic-sparkles"></i> Generate Complete Recipe
+              </button>
+            </div>
+
+            <!-- Right: Generated Recipe Preview & Actions -->
+            <div class="form-card" id="studioAiResultCard">
+              <div class="form-section-title">
+                <i class="fas fa-utensils" style="color: var(--primary-fresh);"></i> Dietora Generated Recipe Preview
+              </div>
+              <div id="studioAiResultBody" style="color: var(--gray-muted); font-size: 13.5px; line-height: 1.6;">
+                <div style="text-align: center; padding: 36px 16px;">
+                  <i class="fas fa-robot" style="font-size: 42px; color: var(--accent-gold); margin-bottom: 12px;"></i>
+                  <h4 style="color: var(--primary-deep); font-size: 16px; margin-bottom: 6px;">Ready to Craft Your Next Recipe</h4>
+                  <p>Describe your recipe idea on the left and click <strong>Generate Complete Recipe</strong>. You can refine macros or dietary tags, auto-fill the Add Recipe form, or publish straight to My Recipes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </main>
   </div>
@@ -3164,7 +3278,8 @@
         'add-recipe': ['Add New Recipe', 'Craft and publish a nutritious recipe for the community'],
         'add-diet-plan': ['Add New Diet Plan', 'Design a goal-tailored wellness meal plan'],
         'ratings': ['Ratings & Reviews', 'Community engagement and seeker star feedback'],
-        'profile': ['Contributor Profile', 'Update your personal culinary bio and credentials']
+        'profile': ['Contributor Profile', 'Update your personal culinary bio and credentials'],
+        'ai-assistant': ['Dietora AI Studio', 'Use Dietora, our free AI chef, to craft, refine, and publish recipes']
       };
 
       if (titleMap[pageId]) {
@@ -4567,6 +4682,278 @@
     @if ($errors->userDeletion->isNotEmpty())
       openModal('contributorDeleteModal');
     @endif
+
+    /* ========== AI RECIPE AGENT INTEGRATION (CONTRIBUTOR STUDIO) ========== */
+    let studioLastAiRecipe = null;
+
+    window.getBiteWiseRecipesContext = function () {
+      return recipes;
+    };
+
+    window.onAiSelectRecipe = function (recipe) {
+      if (recipe && recipe.id && recipes.some(r => r.id === recipe.id)) {
+        viewRecipeDetails(recipe.id);
+      }
+    };
+
+    window.onAiFillContributorForm = function (recipe) {
+      if (!recipe) return;
+      document.getElementById('recipeEditId').value = '';
+      document.getElementById('recipeTitle').value = recipe.title || '';
+      document.getElementById('recipeCategory').value = ['Breakfast', 'Lunch', 'Dinner', 'Snack', 'Dessert'].includes(recipe.category) ? recipe.category : 'Dinner';
+      document.getElementById('recipeServings').value = recipe.servings || 2;
+      document.getElementById('recipeDescription').value = recipe.description || '';
+      document.getElementById('recipePrepTime').value = recipe.prepTime ?? 10;
+      document.getElementById('recipeCookTime').value = recipe.cookTime ?? 15;
+      document.getElementById('recipeCalories').value = recipe.calories ?? 380;
+      document.getElementById('recipeProtein').value = recipe.protein ?? 22;
+      document.getElementById('recipeCarbs').value = recipe.carbs ?? 30;
+      document.getElementById('recipeFat').value = recipe.fat ?? 12;
+      document.getElementById('recipeImageUrl').value = recipe.imageUrl || '';
+      document.getElementById('recipeVisibility').value = recipe.visibility || 'public';
+      updateImagePreview(recipe.imageUrl || '');
+
+      const tags = recipe.tags || [];
+      document.getElementById('tagKeto').checked = tags.includes('Keto');
+      document.getElementById('tagVegan').checked = tags.includes('Vegan');
+      document.getElementById('tagHighProtein').checked = tags.includes('High Protein');
+      document.getElementById('tagGlutenFree').checked = tags.includes('Gluten-Free');
+      document.getElementById('tagLowCarb').checked = tags.includes('Low Carb');
+      document.getElementById('tagDairyFree').checked = tags.includes('Dairy-Free');
+
+      const ingContainer = document.getElementById('ingredientsList');
+      ingContainer.innerHTML = '';
+      const ingredients = (recipe.ingredients && recipe.ingredients.length > 0) ? recipe.ingredients : ['1 cup primary ingredient'];
+      ingredients.forEach(ing => {
+        const text = typeof ing === 'object' ? `${ing.amount ?? ''} ${ing.unit ?? ''} ${ing.name ?? ''}`.trim() : String(ing);
+        const row = document.createElement('div');
+        row.className = 'dynamic-row';
+        row.innerHTML = `
+          <input type="text" class="form-control" value="${text.replace(/"/g, '&quot;')}" required />
+          <button type="button" class="remove-row-btn" onclick="removeDynamicRow(this)"><i class="fas fa-trash"></i></button>
+        `;
+        ingContainer.appendChild(row);
+      });
+
+      const insContainer = document.getElementById('instructionsList');
+      insContainer.innerHTML = '';
+      const instructions = (recipe.instructions && recipe.instructions.length > 0) ? recipe.instructions : ['Prepare and serve warm.'];
+      instructions.forEach(step => {
+        const row = document.createElement('div');
+        row.className = 'dynamic-row';
+        row.innerHTML = `
+          <input type="text" class="form-control" value="${String(step).replace(/"/g, '&quot;')}" required />
+          <button type="button" class="remove-row-btn" onclick="removeDynamicRow(this)"><i class="fas fa-trash"></i></button>
+        `;
+        insContainer.appendChild(row);
+      });
+
+      document.getElementById('saveRecipeBtn').innerHTML = '<i class="fas fa-check-circle"></i> Save Recipe';
+      navigateTo('add-recipe');
+      showToast('AI recipe loaded into Add Recipe form! Review & save when ready.', 'success');
+    };
+
+    window.onAiPublishContributorRecipe = function (recipe) {
+      if (!recipe) return;
+      const newRecipe = {
+        id: Date.now(),
+        title: recipe.title || 'AI Crafted Recipe',
+        category: ['Breakfast', 'Lunch', 'Dinner', 'Snack', 'Dessert'].includes(recipe.category) ? recipe.category : 'Dinner',
+        servings: parseInt(recipe.servings) || 2,
+        description: recipe.description || 'Crafted with Dietora AI.',
+        prepTime: parseInt(recipe.prepTime) || 10,
+        cookTime: parseInt(recipe.cookTime) || 15,
+        calories: parseInt(recipe.calories) || 380,
+        protein: parseInt(recipe.protein) || 22,
+        carbs: parseInt(recipe.carbs) || 30,
+        fat: parseInt(recipe.fat) || 12,
+        imageUrl: recipe.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=80',
+        visibility: 'public',
+        tags: Array.isArray(recipe.tags) ? recipe.tags : [],
+        ingredients: Array.isArray(recipe.ingredients) ? recipe.ingredients : [],
+        instructions: Array.isArray(recipe.instructions) ? recipe.instructions : [],
+        createdDate: new Date().toISOString().split('T')[0]
+      };
+
+      recipes.unshift(newRecipe);
+      saveState('recipes', recipes);
+      renderRecipesTable();
+      renderStats();
+      updateBadges();
+      addActivity('recipe', `Published AI-crafted recipe <strong>${newRecipe.title}</strong>`);
+      showToast(`"${newRecipe.title}" added to My Recipes!`, 'success');
+      navigateTo('recipes');
+    };
+
+    function setStudioAiExample(text) {
+      const el = document.getElementById('studioAiPrompt');
+      if (el) el.value = text;
+    }
+
+    async function callContributorAiEndpoint(payload) {
+      const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      const resp = await fetch(@json(route('ai-agent.chat')), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'X-CSRF-TOKEN': csrf
+        },
+        body: JSON.stringify(payload)
+      });
+      const json = await resp.json();
+      if (!resp.ok || !json.success) {
+        throw new Error('AI request failed');
+      }
+      return json.data;
+    }
+
+    async function generateInlineAiRecipe() {
+      const promptInp = document.getElementById('inlineAiRecipePrompt');
+      const btn = document.getElementById('inlineAiFillBtn');
+      const prompt = (promptInp?.value || '').trim();
+      if (!prompt) {
+        showToast('Enter a short recipe idea first (e.g. "Keto salmon bowl")', 'warning');
+        promptInp?.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Crafting...';
+      try {
+        const data = await callContributorAiEndpoint({
+          message: prompt,
+          mode: 'create'
+        });
+        if (data.generated_recipe) {
+          window.onAiFillContributorForm(data.generated_recipe);
+        }
+      } catch (e) {
+        showToast('Could not generate recipe right now.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-magic"></i> Generate with Dietora';
+      }
+    }
+
+    async function generateStudioAiRecipe() {
+      const promptEl = document.getElementById('studioAiPrompt');
+      const btn = document.getElementById('studioAiGenerateBtn');
+      const prompt = (promptEl?.value || '').trim();
+      if (!prompt) {
+        showToast('Please describe the recipe you want AI to create.', 'warning');
+        promptEl?.focus();
+        return;
+      }
+
+      const tags = [];
+      ['aiTagHighProtein', 'aiTagVegan', 'aiTagKeto', 'aiTagGlutenFree', 'aiTagDairyFree'].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb && cb.checked) tags.push(cb.value);
+      });
+
+      const options = {
+        category: document.getElementById('studioAiCategory')?.value || null,
+        servings: parseInt(document.getElementById('studioAiServings')?.value || '2', 10),
+        max_calories: document.getElementById('studioAiMaxCal')?.value ? parseInt(document.getElementById('studioAiMaxCal').value, 10) : null,
+        tags: tags
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Recipe...';
+      try {
+        const data = await callContributorAiEndpoint({
+          message: prompt,
+          mode: 'create',
+          options: options
+        });
+        if (data.generated_recipe) {
+          studioLastAiRecipe = data.generated_recipe;
+          renderStudioAiPreview(data.generated_recipe, data.reply);
+          showToast('AI crafted your recipe! Review, refine, or publish.', 'success');
+        }
+      } catch (e) {
+        showToast('Could not generate recipe right now.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Complete Recipe';
+      }
+    }
+
+    async function refineStudioAiRecipe(instruction) {
+      if (!studioLastAiRecipe) return;
+      const body = document.getElementById('studioAiResultBody');
+      if (body) body.style.opacity = '0.6';
+      try {
+        const data = await callContributorAiEndpoint({
+          message: instruction,
+          mode: 'refine',
+          current_recipe: studioLastAiRecipe
+        });
+        if (data.generated_recipe) {
+          studioLastAiRecipe = data.generated_recipe;
+          renderStudioAiPreview(data.generated_recipe, data.reply);
+          showToast('Recipe refined by AI!', 'info');
+        }
+      } catch (e) {
+        showToast('Could not refine recipe.', 'error');
+      } finally {
+        if (body) body.style.opacity = '1';
+      }
+    }
+
+    function renderStudioAiPreview(r, replyText) {
+      const container = document.getElementById('studioAiResultBody');
+      if (!container) return;
+      const tagsHtml = (r.tags || []).map(t => `<span class="status-badge public" style="font-size:11px;">${t}</span>`).join(' ');
+      container.innerHTML = `
+        <div style="background: var(--primary-light); color: var(--primary-deep); padding: 10px 12px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px;">
+          <i class="fas fa-sparkles"></i> ${String(replyText || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}
+        </div>
+        <img src="${r.imageUrl}" alt="${r.title}" style="width:100%; height:180px; object-fit:cover; border-radius:14px; margin-bottom:12px;" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80'" />
+        <h3 style="font-size:18px; font-weight:800; color:var(--primary-deep); margin-bottom:6px;">${r.title}</h3>
+        <p style="font-size:13px; color:var(--gray-muted); margin-bottom:10px;">${r.description}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+          <span class="status-badge" style="background:var(--cream-dark); color:var(--charcoal);">${r.category} · ${r.servings} servings</span>
+          <span class="status-badge" style="background:var(--cream-dark); color:var(--charcoal);">${r.prepTime + r.cookTime} mins</span>
+          ${tagsHtml}
+        </div>
+        <div class="nutrition-pills" style="margin-bottom:14px;">
+          <div class="nutrition-pill"><div class="val">${r.calories}</div><div class="lbl">Calories</div></div>
+          <div class="nutrition-pill"><div class="val">${r.protein}g</div><div class="lbl">Protein</div></div>
+          <div class="nutrition-pill"><div class="val">${r.carbs}g</div><div class="lbl">Carbs</div></div>
+          <div class="nutrition-pill"><div class="val">${r.fat}g</div><div class="lbl">Fat</div></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <strong style="font-size:13px; color:var(--primary-deep);">Quick AI Refinements:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="refineStudioAiRecipe('Make it higher protein (+15g)')">+15g Protein</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="refineStudioAiRecipe('Make it vegan & dairy-free')">Make Vegan</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="refineStudioAiRecipe('Make it keto low carb')">Make Keto</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="refineStudioAiRecipe('Lower calories under 350 kcal')">Under 350 kcal</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="refineStudioAiRecipe('Make it gluten-free')">Gluten-Free</button>
+          </div>
+        </div>
+        <h4 style="font-size:13.5px; font-weight:700; color:var(--primary-deep); margin:10px 0 6px;">Ingredients</h4>
+        <ul class="detail-list" style="margin-bottom:12px;">
+          ${(r.ingredients || []).map(i => `<li><i class="fas fa-check"></i> ${i}</li>`).join('')}
+        </ul>
+        <h4 style="font-size:13.5px; font-weight:700; color:var(--primary-deep); margin:10px 0 6px;">Instructions</h4>
+        <ol class="step-list" style="margin-bottom:16px;">
+          ${(r.instructions || []).map(s => `<li>${s}</li>`).join('')}
+        </ol>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; border-top:1px solid var(--gray-light); padding-top:14px;">
+          <button type="button" class="btn btn-accent" onclick="onAiFillContributorForm(studioLastAiRecipe)">
+            <i class="fas fa-edit"></i> Edit in Add Recipe Form
+          </button>
+          <button type="button" class="btn btn-primary" onclick="onAiPublishContributorRecipe(studioLastAiRecipe)">
+            <i class="fas fa-plus-circle"></i> Publish to My Recipes
+          </button>
+        </div>
+      `;
+    }
   </script>
+
+  <x-ai-recipe-agent roleMode="contributor" />
 </body>
 </html>
